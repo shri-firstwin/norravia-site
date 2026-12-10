@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Norravia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A free check for travel and tourism businesses and destinations: when travelers ask AI where to go, stay or book, does it send them to your site?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: left-aligned 76rem column on a morning-over-water wash; pitch beside a live AI-answer card over a coastline. */
+:root {
+  /* Morning over water (light) is the brand; the dark tokens below are the same scene at dusk. */
+  color-scheme: light;
+  --ground: #FFFFFF; --surface: #FFFFFF; --mist: #E6F0F1; --ink: #0F2A33; --muted: #4C6269;
+  --accent: #0F6B73; --hair: #D3DFE1; --yours: #F2A91E; --yours-soft: #FDF1D6; --on-yours: #0F2A33;
+  --wash-a: #CBE9EC; --wash-b: #DCEBFA; --wash-c: #FDEBC4; --band: #F1F8F8;
+  --btn-1: #0A4F66; --btn-2: #0F6B73; --btn-3: #138477; --on-btn: #FFFFFF;
+  --deep-1: #0B3F52; --deep-2: #0F6B73; --on-deep: #FFFFFF; --on-deep-muted: #CFE6E8;
+  --sky: #E9F4F4; --sun: #F7CE7B; --hill-1: #A9C9CC; --hill-2: #5E9A9E; --sea-1: #14808A; --sea-2: #0A4A5C; --land: #1F4F57; --house: #FFFFFF; --boat: #0F2A33;
+  --bar: #A9C9CC; --sky-low: #FDEBC4; --shadow: rgba(15,42,51,.38);
+  --ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --read: "Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --ground: #071920; --surface: #102A33; --mist: #1A3A44; --ink: #E9F4F5; --muted: #A7C0C5;
+  --accent: #66D2D6; --hair: #2A4C56; --yours: #F2A91E; --yours-soft: #3B3015; --on-yours: #0F2A33;
+  --wash-a: #10505A; --wash-b: #173761; --wash-c: #463716; --band: #0B232C;
+  --btn-1: #11607E; --btn-2: #127581; --btn-3: #138070; --on-btn: #FFFFFF;
+  --deep-1: #114759; --deep-2: #12666F; --on-deep: #FFFFFF; --on-deep-muted: #D3EAEC;
+  --sky: #0F2B3D; --sun: #F7DFA6; --hill-1: #2F5964; --hill-2: #214954; --sea-1: #0F5561; --sea-2: #062A36; --land: #0A252C; --house: #F5D58C; --boat: #CFE4E7;
+  --bar: #4A8B95; --sky-low: #29566A; --shadow: rgba(0,0,0,.62); } }
+:root[data-theme="dark"] { color-scheme: dark;
+  --ground: #071920; --surface: #102A33; --mist: #1A3A44; --ink: #E9F4F5; --muted: #A7C0C5;
+  --accent: #66D2D6; --hair: #2A4C56; --yours: #F2A91E; --yours-soft: #3B3015; --on-yours: #0F2A33;
+  --wash-a: #10505A; --wash-b: #173761; --wash-c: #463716; --band: #0B232C;
+  --btn-1: #11607E; --btn-2: #127581; --btn-3: #138070; --on-btn: #FFFFFF;
+  --deep-1: #114759; --deep-2: #12666F; --on-deep: #FFFFFF; --on-deep-muted: #D3EAEC;
+  --sky: #0F2B3D; --sun: #F7DFA6; --hill-1: #2F5964; --hill-2: #214954; --sea-1: #0F5561; --sea-2: #062A36; --land: #0A252C; --house: #F5D58C; --boat: #CFE4E7;
+  --bar: #4A8B95; --sky-low: #29566A; --shadow: rgba(0,0,0,.62); }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ground); }
+a { color: var(--accent); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.028em; font-weight: 800; }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.012em; font-weight: 700; }
+.wrap { max-width: 82rem; margin: 0 auto; padding-left: max(clamp(16px, 5vw, 48px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 5vw, 48px), env(safe-area-inset-right, 0px)); }
+section[id] { scroll-margin-top: 5rem; }
+
+/* Header: translucent layer, page scrolls under it */
+.head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--ground) 68%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.mark { font-size: 1.75rem; font-weight: 800; letter-spacing: -.045em; line-height: 1; color: var(--ink); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 2.25rem; font-size: 1rem; font-weight: 500; }
+.nav a.link { color: var(--ink); text-decoration: none; }
+.nav a.link:hover { color: var(--accent); }
+@media (max-width: 820px) { .nav a.link { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .head { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+.theme { width: 2.5rem; height: 2.5rem; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+.theme:active { transform: scale(.95); }
+@media (max-width: 360px) { .mark { font-size: 1.45rem; } .theme { width: 2.25rem; height: 2.25rem; } }
+.head-end { display: flex; align-items: center; gap: .75rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 1.05rem 1.9rem; font: 700 1.0625rem/1.2 var(--ui); text-decoration: none; cursor: pointer; color: var(--on-btn); background: linear-gradient(115deg, var(--btn-1), var(--btn-2) 55%, var(--btn-3)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 26px -14px var(--btn-2); transition: transform 100ms ease-out, box-shadow 180ms ease, filter 180ms ease; }
+.btn:hover { filter: brightness(1.08) saturate(1.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 18px 30px -14px var(--btn-2); }
+.btn:active { transform: scale(.97); }
+.btn-sm { padding: .7rem 1.25rem; font-size: .95rem; white-space: nowrap; }
+@media (max-width: 420px) { .btn-sm { padding: .65rem .85rem; font-size: .875rem; } .head-end { gap: .5rem; } }
+.btn-soft { color: var(--ink); background: linear-gradient(180deg, var(--surface), var(--mist)); box-shadow: inset 0 0 0 1px var(--hair), 0 8px 18px -14px var(--shadow); }
+.btn-soft:hover { box-shadow: inset 0 0 0 1px var(--accent), 0 10px 20px -14px var(--shadow); filter: none; }
+
+/* Hero wash runs up behind the translucent header */
+.top { background:
+  radial-gradient(60rem 38rem at 6% 0%, var(--wash-a), transparent 68%),
+  radial-gradient(52rem 36rem at 74% 4%, var(--wash-b), transparent 70%),
+  radial-gradient(36rem 16rem at 40% 66%, var(--wash-c), transparent 70%),
+  linear-gradient(180deg, var(--band), var(--ground)); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
+.pitch { display: grid; gap: 1.6rem; justify-items: start; min-width: 0; }
+.for { color: var(--accent); font-weight: 600; font-size: 1rem; }
+.lede { font-size: 1.25rem; line-height: 1.55; color: var(--muted); max-width: 30em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-top: .5rem; }
+.small { font-size: .875rem; color: var(--muted); }
+@media (max-width: 920px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+
+.scene { position: relative; border-radius: 28px; overflow: hidden; padding: clamp(8.5rem, 16vw, 12.5rem) clamp(.75rem, 3vw, 2rem) clamp(.75rem, 3vw, 2rem); background: var(--sea-2); min-width: 0; box-shadow: 0 40px 70px -45px var(--shadow); }
+.scene > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.card { position: relative; background: color-mix(in srgb, var(--surface) 96%, transparent); border-radius: 22px; padding: clamp(1rem, 2.4vw, 1.5rem); display: grid; gap: 1rem; box-shadow: 0 24px 48px -24px var(--shadow); min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tab { font: 600 .875rem/1.2 var(--ui); padding: .55rem .9rem; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--hair); transition: transform 100ms ease-out; }
+.tab:active { transform: scale(.96); }
+.tab[aria-selected="true"] { color: var(--on-btn); background: linear-gradient(115deg, var(--btn-1), var(--btn-3)); box-shadow: none; }
+.swap { display: grid; gap: 1rem; transition: opacity 200ms ease, transform 300ms cubic-bezier(.2,.8,.2,1); }
+.swap.out { opacity: 0; transform: translateY(6px); }
+.ask { justify-self: end; max-width: 92%; background: var(--mist); border-radius: 16px 16px 4px 16px; padding: .75rem 1rem; font-size: 1rem; line-height: 1.4; }
+.answer { font-family: var(--read); font-size: 1.0625rem; line-height: 1.62; }
+.answer sup { font: 700 .72em var(--ui); color: var(--accent); padding-left: .15em; }
+.cited { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; font-size: 1rem; }
+.sources li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .35rem .75rem; overflow-wrap: anywhere; }
+.sources .n { font-weight: 700; color: var(--accent); text-align: center; }
+.sources .yours { margin-top: .25rem; padding-block: .65rem; border: 2px dashed var(--yours); border-radius: 12px; background: var(--yours-soft); font-weight: 700; }
+.sources .yours .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--yours); color: var(--on-yours); font-size: .875rem; }
+.sources .yours small { font-size: .875rem; font-weight: 500; }
+.foot-note { border-top: 1px solid var(--hair); padding-top: .85rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .swap, .btn { transition: opacity 150ms ease; } .swap.out { transform: none; } }
+
+/* Instant check */
+#result:focus { outline: none; }
+#result { scroll-margin-top: 5rem; }
+.check { display: flex; flex-wrap: wrap; gap: .6rem; width: 100%; max-width: 32rem; padding-top: .5rem; }
+.field { flex: 1 1 14rem; min-width: 0; font: 500 1.0625rem/1.2 var(--ui); color: var(--ink); background: var(--surface); border: 0; border-radius: 999px; padding: 1.05rem 1.35rem; box-shadow: inset 0 0 0 1.5px var(--hair), 0 10px 22px -18px var(--shadow); }
+.field::placeholder { color: var(--muted); }
+.field:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+.btn:disabled { opacity: .65; cursor: progress; }
+.result-box { background: var(--surface); border-radius: 22px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.25rem; box-shadow: 0 30px 55px -35px var(--shadow); min-width: 0; margin-bottom: 3rem; }
+.result-box[hidden] { display: none; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; }
+.checks li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .35rem 1.25rem; padding-block: 1rem; border-top: 1px solid var(--hair); overflow-wrap: anywhere; }
+.checks p { color: var(--muted); font-size: .9375rem; }
+.checks p.todo { color: var(--ink); }
+.tag { justify-self: start; align-self: start; font-size: .8125rem; font-weight: 700; padding: .3rem .7rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair); }
+.tag.fix { background: var(--yours); color: var(--on-yours); box-shadow: none; }
+.tag.pass { background: var(--mist); box-shadow: none; }
+@media (max-width: 560px) { .checks li { grid-template-columns: minmax(0, 1fr); } }
+.why { margin-top: .6rem; padding-left: .85rem; border-left: 3px solid var(--hair); display: grid; gap: .25rem; }
+.checks .why p { font-size: .875rem; }
+.next { display: grid; gap: 1.25rem; min-width: 0; }
+.next .self { color: var(--muted); font-size: .9375rem; }
+.step2 { background: var(--mist); border-radius: 18px; padding: clamp(1.1rem, 2.5vw, 1.6rem); display: grid; gap: .8rem; justify-items: start; }
+.step2 p { max-width: 70ch; }
+.step2 .btn { text-align: center; }
+
+/* Sections */
+.band { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.tinted { background: linear-gradient(180deg, var(--ground), var(--band) 22%, var(--band) 78%, var(--ground)); }
+.band-head { display: grid; gap: .9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.band-head p { color: var(--muted); max-width: 60ch; }
+
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: .6rem; align-content: start; padding-top: 1.1rem; background: linear-gradient(90deg, var(--accent), var(--hill-1)) top / 100% 3px no-repeat; }
+.steps li::before { content: counter(s); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+.steps p { font-size: .9375rem; color: var(--muted); }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.plan { background: var(--surface); border-radius: 26px; padding: clamp(1.4rem, 2.6vw, 2rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; box-shadow: inset 0 0 0 1px var(--hair), 0 30px 55px -40px var(--shadow); min-width: 0; }
+.plan .price { font-size: 2.25rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+.free .price { color: var(--on-deep); }
+.plan .price small { font-size: .875rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.plan p, .plan li { color: var(--muted); font-size: .9688rem; }
+.plan ul, .plan ol { margin: 0; padding-left: 1.15rem; display: grid; gap: .45rem; }
+.plan .btn { margin-top: auto; }
+.plan strong { color: var(--ink); }
+.free { background: linear-gradient(150deg, var(--deep-1), var(--deep-2)); color: var(--on-deep); box-shadow: 0 30px 55px -35px var(--shadow); }
+.free p, .free li, .free strong, .free .price small { color: var(--on-deep-muted); }
+.free strong { color: var(--on-deep); }
+.btn-sun { background: linear-gradient(115deg, #FBD277, #F2A91E); color: #0F2A33; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 26px -14px #000; }
+.btn-sun:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 18px 30px -14px #000; }
+.after { margin-top: 1.5rem; max-width: 75ch; }
+@media (max-width: 980px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+
+/* Who it's for */
+.who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.who li { background: var(--surface); border-radius: 20px; padding: 1.25rem 1.35rem; display: grid; gap: .6rem; align-content: start; box-shadow: inset 0 0 0 1px var(--hair); min-width: 0; }
+.who h3 { font-size: 1.0625rem; }
+.who q { font-family: var(--read); font-size: 1rem; line-height: 1.5; color: var(--muted); quotes: "\201C" "\201D"; }
+@media (max-width: 880px) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .who { grid-template-columns: minmax(0, 1fr); } }
+
+/* Third-party figures */
+.figs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.figs li { display: grid; gap: .6rem; align-content: start; padding-top: 1.1rem; border-top: 3px solid var(--hair); min-width: 0; }
+.figs b { font-size: 2.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--accent); }
+.figs .src { font-size: .875rem; color: var(--muted); }
+@media (max-width: 880px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sample report */
+.sample { background: var(--surface); border: 2px dashed var(--yours); border-radius: 22px; padding: clamp(1rem, 3vw, 2rem); display: grid; gap: 1.5rem; min-width: 0; }
+.stamp { justify-self: start; background: var(--yours); color: var(--on-yours); font-weight: 800; font-size: .875rem; padding: .4rem .85rem; border-radius: 999px; }
+.sample h4 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+.sample p, .sample li { font-size: .9375rem; color: var(--muted); }
+.sample ul, .sample ol { margin: 0; padding-left: 1.15rem; display: grid; gap: .4rem; }
+.sample table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
+.sample th, .sample td { text-align: left; vertical-align: top; padding: .55rem .4rem; border-bottom: 1px solid var(--hair); overflow-wrap: anywhere; }
+.sample thead th { font-weight: 700; }
+.sample th:first-child { width: 36%; padding-left: 0; font-weight: 500; }
+@media (max-width: 600px) { .sample table { font-size: .75rem; } .sample th, .sample td { padding-inline: .2rem; } .sample th:first-child { width: 32%; } }
+
+.limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.limits h3 { margin-bottom: .5rem; }
+.limits p { color: var(--muted); }
+@media (max-width: 880px) { .limits { grid-template-columns: minmax(0, 1fr); } }
+
+.contact { position: relative; border-radius: 30px; overflow: hidden; color: var(--on-deep); background: radial-gradient(34rem 22rem at 92% 0%, rgba(247,206,123,.34), transparent 70%), linear-gradient(135deg, var(--deep-1), var(--deep-2)); padding: clamp(1.75rem, 5vw, 4rem); display: grid; gap: 1.5rem; justify-items: start; }
+.contact p { color: var(--on-deep-muted); max-width: 52ch; }
+.email { font-size: clamp(1.5rem, 4.5vw, 2.5rem); font-weight: 800; letter-spacing: -.025em; color: var(--on-deep); user-select: all; overflow-wrap: anywhere; }
+.contact .actions { padding: 0; }
+.contact #copied { min-height: 1.4em; font-size: .875rem; }
+.other { margin-top: 2rem; color: var(--muted); max-width: 70ch; }
+
+footer { padding-block: 2rem 3rem; font-size: .875rem; color: var(--muted); }
+footer .wrap { display: grid; gap: 1.25rem; }
+footer .privacy { max-width: 80ch; display: grid; gap: .5rem; }
+footer h2 { font-size: 1rem; letter-spacing: 0; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+<header class="head">
+  <div class="wrap">
+    <a class="mark" href="#top">norravia</a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#who">Who it's for</a>
+      <a class="link" href="#how">The full audit</a>
+      <a class="link" href="#sample">Sample report</a>
+      <a class="link" href="#services">Prices</a>
+      <span class="head-end">
+        <button class="theme" type="button" id="theme" aria-label="Switch to dark colors"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+        <a class="btn btn-sm" href="#site-input" data-focus>Check your site</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="pitch">
+    <p class="for">A free AI check for travel and tourism businesses and destinations</p>
+    <h1 id="h1">Travelers ask AI where to go. Does it send them to you?</h1>
+    <p class="lede">When someone asks ChatGPT or Google where to camp, which winery to visit or what to do in your area, does the answer name you and link to your site? Or does it send them to TripAdvisor, Expedia and travel blogs?</p>
+    <form class="check" id="check-form" novalidate>
+      <input class="field" id="site-input" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourwebsite.com" aria-label="Your website address">
+      <button class="btn" type="submit" id="check-go">Check my site</button>
+    </form>
+    <p class="small">Free. Step 1 checks in seconds whether AI search can read your site, with no email needed. Step 2, if you ask, emails you what AI told travelers when they asked about you.</p>
+  </div>
+
+  <div class="scene">
+    <svg viewBox="0 0 612 756" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset=".22" style="stop-color:var(--sky-low)"/></linearGradient>
+        <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea-1)"/><stop offset="1" style="stop-color:var(--sea-2)"/></linearGradient>
+      </defs>
+      <rect width="612" height="200" fill="url(#gsky)"/>
+      <circle cx="496" cy="56" r="28" style="fill:var(--sun)"/>
+      <path d="M0 108 C70 70 120 48 190 66 C250 82 290 38 370 46 C450 54 500 100 612 78 L612 200 L0 200 Z" style="fill:var(--hill-1)"/>
+      <path d="M0 146 C90 106 170 134 250 124 C330 114 370 150 450 158 L612 150 L612 200 L0 200 Z" style="fill:var(--hill-2)"/>
+      <path d="M0 166 L612 158 L612 756 L0 756 Z" fill="url(#gsea)"/>
+      <path d="M0 138 C60 126 130 140 190 164 C220 176 252 182 270 190 L0 190 Z" style="fill:var(--land)"/>
+      <path d="M62 144V118L72 106L82 118V146ZM92 150V132L104 122L116 134V156ZM128 158V144L137 136L146 146V164ZM416 178V146L440 178Z" style="fill:var(--house)"/>
+      <path d="M400 182H452L443 191H409Z" style="fill:var(--boat)"/>
+      <path d="M300 184H368M476 176H548M520 192H580" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--hill-1)"/>
+    </svg>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Example by type of business">
+        <button class="tab" type="button" role="tab" id="t-first" data-q="first" aria-selected="true" aria-controls="panel">Destination</button>
+        <button class="tab" type="button" role="tab" id="t-camp" data-q="camp" aria-selected="false" aria-controls="panel" tabindex="-1">Campground</button>
+        <button class="tab" type="button" role="tab" id="t-wine" data-q="wine" aria-selected="false" aria-controls="panel" tabindex="-1">Winery</button>
+      </div>
+      <div class="swap" id="panel" role="tabpanel" aria-labelledby="t-first">
+        <p class="ask" id="ask">First time visiting Marrowick Sound. What should we not miss?</p>
+        <p class="answer" id="answer">Start on the harbor walk, where the Saturday market runs through October.<sup>[1]</sup> The headland park has the best trails nearby.<sup>[2]</sup> For dinner, head to the old cannery district.<sup>[3]</sup></p>
+        <p class="cited">Where the answer came from</p>
+        <ol class="sources" id="sources">
+          <li><span class="n">1</span><span>tripadvisor.com</span></li>
+          <li><span class="n">2</span><span>expedia.com</span></li>
+          <li><span class="n">3</span><span>a "top things to do" travel blog</span></li>
+          <li class="yours"><span class="n">?</span><span id="yours">visit-marrowick.example, the official visitor site</span><small>Not cited</small></li>
+        </ol>
+      </div>
+      <p class="small foot-note">Made-up example. Marrowick Sound and these businesses aren't real.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<main>
+<section class="wrap" id="result" aria-live="polite" tabindex="-1">
+  <div class="result-box" id="result-box" hidden>
+    <h2 id="result-title"></h2>
+    <p id="result-note" class="small"></p>
+    <ul class="checks" id="checks"></ul>
+    <div class="next" id="result-next"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="h-who">Who it's for</h2>
+      <p>Any travel or tourism business that travelers find online. These are the kinds of questions we ask AI for you.</p>
+    </div>
+    <ul class="who">
+      <li><h3>Destinations and visitor bureaus</h3><q>First time in [your town]. What should we not miss?</q></li>
+      <li><h3>Campgrounds and RV parks</h3><q>Where can we camp near [your area] with an RV and a dog?</q></li>
+      <li><h3>Wineries, breweries and distilleries</h3><q>Best tasting rooms near [your area] this weekend?</q></li>
+      <li><h3>Tour companies and guides</h3><q>Best small-group tour in [your area] for a first visit?</q></li>
+      <li><h3>Hotels, inns and B&amp;Bs</h3><q>Quiet place to stay near [your area], walking distance to town?</q></li>
+      <li><h3>Attractions and activities</h3><q>Things to do in [your area] with kids on a rainy day?</q></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="h-why">Why the AI answer matters</h2>
+      <p>These numbers come from other groups, not from us. We read each source on 4 December 2026.</p>
+    </div>
+    <ul class="figs">
+      <li><b>54%</b><p>Share of travelers who have already used AI to help plan a trip.</p><p class="src"><a href="https://mmgyintel.com/new-research-reveals-travelers-are-two-years-ahead-of-the-travel-industry-on-ai/" rel="noopener">Mindtrip with Sabre, Sojern and MMGY Travel Intelligence, 19 August 2026</a></p></li>
+      <li><b>8% vs 15%</b><p>When Google shows an AI summary, people click through to a website on 8% of visits. With no summary, they do on 15%. More people stop at the answer, so what it says about your area matters more.</p><p class="src"><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" rel="noopener">Pew Research Center, 22 July 2025</a>. Based on what 900 US adults did online in March 2025, across all kinds of searches.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tinted" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="h-how">Want the full picture? The audit</h2>
+      <p>The free check is a quick first look. The audit is our paid service ($349): many more traveler questions that should lead to you, four AI tools, each question asked 3 times, and a ranked list of what to fix. It works the same way for a whole destination or a single business. We use the same steps every time, so when we test again later, the two results are fair to compare.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Ask like a traveler</h3><p>We write the questions travelers really ask before they pick a place: what to do, where to stay, where to eat and drink, what to book, what's on.</p></li>
+      <li><h3>Ask four AI tools</h3><p>ChatGPT, Perplexity, Google AI Overviews and Google AI Mode. Answers change from one try to the next, so we ask each question 3 times.</p></li>
+      <li><h3>Note the sources</h3><p>For each answer we write down if it named you, if it linked to your site, and which sites it used instead.</p></li>
+      <li><h3>Check facts and your site</h3><p>What did AI get wrong or out of date? Can AI tools get into your site and read it?</p></li>
+      <li><h3>Rank the fixes</h3><p>You get the 10 changes that matter most, in order, plus a record of where you stand today to compare with later.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="sample" aria-labelledby="h-sample">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="h-sample">What an audit report looks like</h2>
+      <p>A short sample so you can see the layout. This one is for a winery. A destination, campground or tour company gets the same report with its own questions. The business, the answers and all the numbers are made up.</p>
+    </div>
+    <div class="sample">
+      <span class="stamp">SAMPLE. Made-up business. Not a real organization or real results.</span>
+      <div>
+        <h3>Visibility audit: Saltmarsh Cellars, Marrowick Sound</h3>
+        <p>saltmarsh-cellars.example. Dates and numbers are for show only.</p>
+      </div>
+      <div>
+        <h4>How often each AI tool named or linked to you (out of 3 tries)</h4>
+        <table>
+          <thead><tr><th scope="col">Traveler question</th><th scope="col">Chat&shy;GPT</th><th scope="col">Per&shy;plexity</th><th scope="col">AI Over&shy;views</th><th scope="col">AI Mode</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Best wineries near Marrowick Sound</th><td>3 of 3</td><td>2 of 3</td><td>1 of 3</td><td>0 of 3</td></tr>
+            <tr><th scope="row">Winery with food, good for a group</th><td>1 of 3</td><td>2 of 3</td><td>0 of 3</td><td>0 of 3</td></tr>
+            <tr><th scope="row">Wine tasting this Saturday, no booking</th><td>0 of 3</td><td>1 of 3</td><td>0 of 3</td><td>1 of 3</td></tr>
+            <tr><th scope="row">Day trip from the city: wine and the coast</th><td>0 of 3</td><td>0 of 3</td><td>no AI summary shown</td><td>0 of 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4>Who got named instead</h4>
+        <p>For the group question: two other wineries, a review site and a wine-tour company's blog post.</p>
+      </div>
+      <div>
+        <h4>Wrong or out of date</h4>
+        <p>Two answers said the tasting room is open every day. In this made-up example, it's closed Mondays and Tuesdays, but the hours are only in an image on the site.</p>
+      </div>
+      <div>
+        <h4>The first 3 of your 10 fixes</h4>
+        <ol>
+          <li>Put opening hours and the booking policy on the site as plain text, not in an image.</li>
+          <li>Add a page for groups: the food, the group size you can take, prices and how to book.</li>
+          <li>Add business labels (structured data) with your hours and address. They help machines read the page. Nobody has shown they get you cited by AI.</li>
+        </ol>
+      </div>
+      <p>What this can't tell you: exactly what every traveler will see. Answers change with the wording, where the person is, and the day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tinted" id="services" aria-labelledby="h-serv">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-serv">One free check, two paid options</h2></div>
+    <div class="plans">
+      <div class="plan free">
+        <h3>Free AI visibility check</h3>
+        <p class="price">$0</p>
+        <ol>
+          <li>Step 1 runs right here in a few seconds: six tests of whether AI search can read your homepage.</li>
+          <li>Step 2 is by email, if you ask. We put 3 traveler questions that should lead to you to ChatGPT, Perplexity and Google AI Overviews. You hear back whether they linked to your site, who they linked to instead, one thing we noticed and one fix.</li>
+        </ol>
+        <a class="btn btn-sun" href="#site-input" data-focus>Start with step 1</a>
+      </div>
+      <div class="plan">
+        <h3>Visibility audit</h3>
+        <p class="price">$349 <small>paid once</small></p>
+        <p><strong>Find out how often AI skips you, why, and what to fix first.</strong></p>
+        <ul>
+          <li>Traveler questions about you and your area, each asked 3 times on ChatGPT, Perplexity, Google AI Overviews and Google AI Mode</li>
+          <li>Which sites AI recommends instead of you</li>
+          <li>A check for wrong or old facts about you</li>
+          <li>A check of your site, and your top 10 fixes in order</li>
+          <li>A record of where you stand today. Your team makes the fixes.</li>
+        </ul>
+        <a class="btn" href="mailto:hello@norravia.com?subject=Visibility%20audit">Ask about the audit</a>
+      </div>
+      <div class="plan">
+        <h3>Audit + Fix Pack</h3>
+        <p class="price">$990 <small>paid once</small></p>
+        <p><strong>Everything in the audit, and we write the fixes for you. You publish them.</strong></p>
+        <ul>
+          <li>Pages that answer common traveler questions</li>
+          <li>Labels (structured data) for your business, places and events that your web person can paste in</li>
+          <li>An llms.txt file (a short note for AI tools). Nobody has shown it works, and Google says its search doesn't use these files.</li>
+          <li>Requests to correct wrong listings</li>
+          <li>About 2 weeks after you publish, we check that the fixes are live, readable and free of errors</li>
+          <li>About 90 days after you publish, we test again</li>
+        </ul>
+        <p>At 90 days we show you what changed and what didn't. We can't promise the numbers will move.</p>
+        <a class="btn" href="mailto:hello@norravia.com?subject=Audit%20%2B%20Fix%20Pack">Ask about the Fix Pack</a>
+      </div>
+    </div>
+    <p class="small after">There's no online checkout. Email us and we'll agree on the details first. Google's note on AI text files is in its <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">guide to AI features in Search</a> (we read it on 4 December 2026).</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-lim">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-lim">What we won't promise</h2></div>
+    <div class="limits">
+      <div><h3>That AI will cite you</h3><p>Nobody controls which sites an AI tool links to. We show you what it does when we ask, and we measure again after you make changes.</p></div>
+      <div><h3>Anything we didn't test</h3><p>Every finding names the AI tool, the question and the date. If we didn't test it, it isn't in the report.</p></div>
+      <div><h3>Big conclusions from one answer</h3><p>Answers change from one try to the next. The free step 2 is a first look. An audit asks each question 3 times before we draw any conclusions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2 id="h-contact">Want a person to look?</h2>
+      <p>Email us your name, your website and where you're based. Within a few business days we'll write back with what we'd look at first.</p>
+      <a class="email" id="email" href="mailto:hello@norravia.com?subject=My%20site">hello@norravia.com</a>
+      <div class="actions">
+        <a class="btn btn-sun" href="mailto:hello@norravia.com?subject=My%20site">Write to us</a>
+        <button class="btn btn-soft" type="button" id="copy">Copy address</button>
+      </div>
+      <p id="copied" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="privacy" id="privacy">
+      <h2>Privacy</h2>
+      <p>This page uses no cookies, no analytics and no ad trackers. It doesn't save your light or dark setting. The fonts come from Google Fonts, so Google gets your IP address and browser details when the page loads.</p>
+      <p>Step 1 check: we send the address you type to our checker. It reads that site's public homepage, robots.txt and sitemap. Our code doesn't save the address or the result. Cloudflare runs the checker and GitHub hosts this page; both handle your requests and may keep technical logs, such as your IP address.</p>
+      <p>If you email us, we get what you send, including the check result if you leave it in. We use it to reply and to do what you asked. That means sending questions that name your destination or business to AI services and search-data companies. To have your emails deleted, write to <a href="mailto:hello@norravia.com?subject=Privacy">hello@norravia.com</a>.</p>
+      <p>When you follow a link to another website, including an AI tool, that site's own privacy terms apply.</p>
+    </div>
+    <p>© 2026 Norravia · 2967 Dundas St. W. #1143, Toronto, ON M6P 1Z2, Canada · <a href="mailto:hello@norravia.com">hello@norravia.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* Follows the device setting; the header button overrides it for this visit only (nothing stored). */
+  var root = document.documentElement, themeBtn = document.getElementById("theme"), media = matchMedia("(prefers-color-scheme: dark)");
+  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : media.matches; }
+  function label() { themeBtn.setAttribute("aria-label", isDark() ? "Switch to light colors" : "Switch to dark colors"); }
+  themeBtn.addEventListener("click", function () { root.setAttribute("data-theme", isDark() ? "light" : "dark"); label(); });
+  label();
+
+  /* Instant check. LIVE_CHECK_API = the Worker's full address (https://....workers.dev/api/check), set at deploy.
+     Empty = same origin (local preview with dev-server.mjs). */
+  var LIVE_CHECK_API = "https://norravia.shri-k-sundaram.workers.dev/api/check";
+  var CHECK_API = LIVE_CHECK_API || "/api/check";
+  function node(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  var box = document.getElementById("result-box"), form = document.getElementById("check-form"), input = document.getElementById("site-input"), go = document.getElementById("check-go");
+  /* Why each check exists. Vendor pages read 4 Dec 2026. Update the date if you re-read them. */
+  var WHY = {
+    access: { why: "AI search tools send programs (crawlers) to read websites. If your robots.txt file turns them away, they're less able to show your pages.",
+      says: "OpenAI says sites that block its search crawler won't appear in ChatGPT search answers, though they can still show up as plain links. Perplexity asks sites to let its crawler in. Anthropic says blocking its search crawler may make you harder to find. We also test Google's and Bing's crawlers, but we didn't read a Bing page for this.",
+      src: [["OpenAI crawlers", "https://developers.openai.com/api/docs/bots"], ["Perplexity crawlers", "https://docs.perplexity.ai/guides/bots"], ["Anthropic crawlers", "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"]] },
+    index: { why: "A \"noindex\" instruction asks search engines to leave a page out.",
+      says: "Google says a page has to be in its index, and allowed to show a snippet, to appear in AI Overviews or AI Mode. It leaves out pages marked noindex. Being in the index doesn't mean you'll appear. Google also mentions a Search Console setting we can't see from outside.",
+      src: [["Google: AI features", "https://developers.google.com/search/docs/appearance/ai-features"], ["Google: noindex", "https://developers.google.com/search/docs/crawling-indexing/block-indexing"]] },
+    text: { why: "Some programs only read what loads first. They never run the scripts that fill in the rest of the page, so your main facts should be there from the start.",
+      says: "Google says not all bots can run JavaScript. The pages we read don't say which AI tools can. The 150-word pass mark is our own rule of thumb.",
+      src: [["Google: JavaScript and Search", "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"]] },
+    data: { why: "Structured data is a hidden label that tells machines what a page is about, such as a place, an organization or an event.",
+      says: "Google says it uses structured data to understand pages, but its AI search features don't require it. None of the AI companies' pages we read say it gets you cited by AI.",
+      src: [["Google: structured data", "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"], ["Google: AI features", "https://developers.google.com/search/docs/appearance/ai-features"]] },
+    head: { why: "The page title and main heading say what the page is, as simply as possible. The description is a short summary.",
+      says: "Google says it uses titles and headings to write the headline it shows in search results. None of the pages we read say these labels, or the description, change whether AI cites you.",
+      src: [["Google: title links", "https://developers.google.com/search/docs/appearance/title-link"]] },
+    sitemap: { why: "A sitemap lists your pages so crawlers can find them.",
+      says: "Google says it helps search engines find pages, though some may still not get crawled or indexed. None of the AI companies' pages we read say a sitemap changes AI answers.",
+      src: [["Google: sitemaps", "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"]] }
+  };
+  function link(text, href, cls) { var a = node("a", text, cls); a.href = href; return a; }
+  function outside(text, href) { var a = link(text, href); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
+  function whyBlock(id) {
+    var w = WHY[id], d = node("div", "", "why"); if (!w) return null;
+    d.appendChild(node("p", "Why we check this: " + w.why)); d.appendChild(node("p", w.says));
+    var s = node("p", "Sources: ");
+    w.src.forEach(function (x, i) { if (i) s.appendChild(document.createTextNode(", ")); s.appendChild(outside(x[0], x[1])); });
+    s.appendChild(document.createTextNode(" (read 4 Dec 2026).")); d.appendChild(s);
+    return d;
+  }
+  /* One line: the visitor can ask for themselves. */
+  function askLine() {
+    var p = node("p", "Try it yourself: ask ", "self");
+    p.appendChild(outside("ChatGPT", "https://chatgpt.com/")); p.appendChild(document.createTextNode(", "));
+    p.appendChild(outside("Perplexity", "https://www.perplexity.ai/")); p.appendChild(document.createTextNode(" or "));
+    p.appendChild(outside("Google", "https://www.google.com/")); p.appendChild(document.createTextNode(" the question a traveler would ask before finding you, such as \"Best wineries near [your town]?\" or \"First time in [your town]. What should we not miss?\" Then see if the answer names you and links to your site."));
+    return p;
+  }
+  /* Step 2 is requested by email: nothing is sent until the visitor sends it. */
+  function step2(r) {
+    var d = node("div", "", "step2");
+    d.appendChild(node("h3", "Step 2: get the AI findings by email"));
+    d.appendChild(node("p", "Free. We ask ChatGPT, Perplexity and Google AI Overviews 3 traveler questions that should lead to you. Then we email you whether they linked to your site, who they linked to instead, one thing we noticed and one fix."));
+    var body = "Please send me the free AI findings (step 2).\n\nWebsite: " + (r ? r.host : "") + "\nBusiness or destination name: \nWhat you offer (e.g. campground, winery, tours, visitor bureau): \nTown or area: \nMy name: \n";
+    if (r) body += "\nInstant check on " + r.checked + ":\n" + r.checks.map(function (c) { return "- [" + c.status + "] " + c.title; }).join("\n") + "\n";
+    d.appendChild(link("Email me the AI findings", "mailto:hello@norravia.com?subject=" + encodeURIComponent("Free AI visibility check: step 2" + (r ? " for " + r.host : "")) + "&body=" + encodeURIComponent(body), "btn"));
+    d.appendChild(node("p", "The button opens an email in your mail app, already filled in. Nothing goes out until you hit send. No mail app? Write to hello@norravia.com with your website, what you offer and your town.", "small"));
+    d.appendChild(node("p", "How to read the findings: each one is a single answer, collected on one day from a US location. We ask ChatGPT and Perplexity through their developer tools, so their apps may answer differently. We tell ChatGPT to search the web. For Perplexity, \"cited\" means your site was one of the sources it pulled up.", "small"));
+    return d;
+  }
+  function show(title, note, checks, next) {
+    document.getElementById("result-title").textContent = title;
+    document.getElementById("result-note").textContent = note;
+    var list = document.getElementById("checks"); list.textContent = "";
+    var order = { fix: 0, unknown: 1, pass: 2 }, words = { fix: "To fix", unknown: "Not checked", pass: "Passed" };
+    checks.slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).forEach(function (c) {
+      var li = node("li"), d = node("div"); li.appendChild(node("span", words[c.status], "tag " + c.status));
+      d.appendChild(node("h3", c.title)); d.appendChild(node("p", c.detail)); if (c.fix) d.appendChild(node("p", "What to do: " + c.fix, "todo"));
+      var w = whyBlock(c.id); if (w) d.appendChild(w);
+      li.appendChild(d); list.appendChild(li);
+    });
+    var n = document.getElementById("result-next"); n.textContent = ""; next.forEach(function (x) { n.appendChild(x); });
+    box.hidden = false; document.getElementById("result").scrollIntoView({ block: "start" }); document.getElementById("result").focus({ preventScroll: true });
+  }
+  function report(r, example) {
+    var passed = r.checks.filter(function (c) { return c.status === "pass"; }).length;
+    show(r.host + " passed " + passed + " of " + r.checks.length + " checks", (example ? "Example with a made-up site. " : "Step 1, checked " + r.checked + ". ") + "This shows whether AI search can read your homepage. It doesn't show what AI tools say about you.", r.checks, [askLine(), step2(example ? null : r)]);
+  }
+  var example = { host: "your-business.example", checked: "", name: "", checks: [
+    { id: "data", status: "fix", title: "No structured data saying who you are", detail: "We found no structured data (JSON-LD) on the homepage.", fix: "Ask your web team to add markup that says what you are (for example LocalBusiness, Campground, Winery or TouristDestination), plus Event markup on event pages." },
+    { id: "head", status: "fix", title: "Basic page labels are missing", detail: "Missing: a main heading.", fix: "Add one that says what you are and where." },
+    { id: "access", status: "pass", title: "AI search crawlers are allowed", detail: "robots.txt does not shut them out. Firewall rules are not tested." },
+    { id: "index", status: "pass", title: "Your homepage can be indexed", detail: "We found no noindex instruction." },
+    { id: "text", status: "pass", title: "Your text is readable without JavaScript", detail: "About 600 words are in the page as first delivered." },
+    { id: "sitemap", status: "pass", title: "Sitemap found", detail: "Crawlers have a list of your pages." } ] };
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim(); if (!v) { input.focus(); return; }
+    go.disabled = true; go.textContent = "Checking";
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 30000);
+    fetch(CHECK_API + "?url=" + encodeURIComponent(v), { signal: stop.signal }).then(function (res) { if (!res.ok) throw 0; return res.json(); }).then(function (r) {
+      if (r.ok) report(r); else show("We couldn't check that site", r.error, [], [askLine(), step2(null)]);
+    }).catch(function () {
+      var b = node("button", "Show an example result", "btn"); b.type = "button"; b.addEventListener("click", function () { report(example, true); });
+      show("The check isn't available right now", "Please try again later. You can still ask for the AI findings.", [], [b, step2(null)]);
+    }).then(function () { clearTimeout(t); go.disabled = false; go.textContent = "Check my site"; });
+  });
+  [].forEach.call(document.querySelectorAll("[data-focus]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); input.scrollIntoView({ block: "center" }); input.focus({ preventScroll: true }); }); });
+
+  var data = {
+    first: { ask: "First time visiting Marrowick Sound. What should we not miss?",
+      answer: ["Start on the harbor walk, where the Saturday market runs through October.", "The headland park has the best trails nearby.", "For dinner, head to the old cannery district."],
+      sources: ["tripadvisor.com", "expedia.com", "a \"top things to do\" travel blog"],
+      yours: "visit-marrowick.example, the official visitor site" },
+    camp: { ask: "Where can we camp near Marrowick Sound with an RV and a dog?",
+      answer: ["Headland Point has pull-through sites and allows dogs on a leash.", "Harbor View RV Park is closer to town but fills up in summer.", "Book early for July and August weekends."],
+      sources: ["a campground booking site", "a road-trip blog", "an RV forum thread"],
+      yours: "cedar-cove-camp.example, a campground that takes RVs and dogs" },
+    wine: { ask: "Best wineries to visit near Marrowick Sound this weekend?",
+      answer: ["Three tasting rooms sit along the coast road, about ten minutes apart.", "One has a patio with food on weekends.", "A wine tour from town visits all three."],
+      sources: ["tripadvisor.com", "yelp.com", "a wine-country blog"],
+      yours: "saltmarsh-cellars.example, a winery on the coast road" }
+  };
+  var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  var panel = document.getElementById("panel"), timer;
+  function el(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+  function render(d) {
+    document.getElementById("ask").textContent = d.ask;
+    var a = document.getElementById("answer"); a.textContent = "";
+    d.answer.forEach(function (s, i) { a.appendChild(document.createTextNode((i ? " " : "") + s)); a.appendChild(el("sup", "[" + (i + 1) + "]")); });
+    var list = document.getElementById("sources"), rows = list.querySelectorAll("li:not(.yours) span:last-child");
+    d.sources.forEach(function (s, i) { rows[i].textContent = s; });
+    document.getElementById("yours").textContent = d.yours;
+  }
+  function select(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", tab.id);
+    if (focus) tab.focus();
+    clearTimeout(timer);
+    panel.classList.add("out");
+    timer = setTimeout(function () { render(data[tab.dataset.q]); panel.classList.remove("out"); }, 160);
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      if (j !== null) { e.preventDefault(); select(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  var out = document.getElementById("copied");
+  document.getElementById("copy").addEventListener("click", function () {
+    function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById("email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); out.textContent = "Address selected. Press Ctrl+C or Cmd+C to copy."; }
+    try { navigator.clipboard.writeText("hello@norravia.com").then(function () { out.textContent = "Copied hello@norravia.com"; }, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
