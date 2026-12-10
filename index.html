@@ -24,14 +24,6 @@
   --ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
   --read: "Source Serif 4", Georgia, serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
-  --ground: #071920; --surface: #102A33; --mist: #1A3A44; --ink: #E9F4F5; --muted: #A7C0C5;
-  --accent: #66D2D6; --hair: #2A4C56; --yours: #F2A91E; --yours-soft: #3B3015; --on-yours: #0F2A33;
-  --wash-a: #10505A; --wash-b: #173761; --wash-c: #463716; --band: #0B232C;
-  --btn-1: #11607E; --btn-2: #127581; --btn-3: #138070; --on-btn: #FFFFFF;
-  --deep-1: #114759; --deep-2: #12666F; --on-deep: #FFFFFF; --on-deep-muted: #D3EAEC;
-  --sky: #0F2B3D; --sun: #F7DFA6; --hill-1: #2F5964; --hill-2: #214954; --sea-1: #0F5561; --sea-2: #062A36; --land: #0A252C; --house: #F5D58C; --boat: #CFE4E7;
-  --bar: #4A8B95; --sky-low: #29566A; --shadow: rgba(0,0,0,.62); } }
 :root[data-theme="dark"] { color-scheme: dark;
   --ground: #071920; --surface: #102A33; --mist: #1A3A44; --ink: #E9F4F5; --muted: #A7C0C5;
   --accent: #66D2D6; --hair: #2A4C56; --yours: #F2A91E; --yours-soft: #3B3015; --on-yours: #0F2A33;
@@ -476,9 +468,9 @@ footer h2 { font-size: 1rem; letter-spacing: 0; color: var(--ink); }
 
 <script>
 (function () {
-  /* Follows the device setting; the header button overrides it for this visit only (nothing stored). */
-  var root = document.documentElement, themeBtn = document.getElementById("theme"), media = matchMedia("(prefers-color-scheme: dark)");
-  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : media.matches; }
+  /* Light by default; the header button switches to dark for this visit only (nothing stored). */
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
   function label() { themeBtn.setAttribute("aria-label", isDark() ? "Switch to light colors" : "Switch to dark colors"); }
   themeBtn.addEventListener("click", function () { root.setAttribute("data-theme", isDark() ? "light" : "dark"); label(); });
   label();
